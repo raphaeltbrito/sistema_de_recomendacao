@@ -44,7 +44,6 @@ vector <ProdutoRanqueado> RecomendarProdutos(const ListaCompras &lista, const Ma
         }
     }
 
-    sort(vetor_R.begin(), vetor_R.end(),compararRanking);
 
     for (int i = 0; i < vetor_R.size() && recomendados.size() < numeroRecomendacoes; i++){
         int produto = vetor_R[i].indice_produto_ranking;
@@ -56,6 +55,7 @@ vector <ProdutoRanqueado> RecomendarProdutos(const ListaCompras &lista, const Ma
 
     return recomendados;
 }
+
 vector<ProdutoRanqueado> RecomendarProdutos(const MatrizCSR &compras,const MatrizCSR &intersecao,int cliente_alvo,int numeroRecomendacoes) {
     vector<ProdutoRanqueado> vetor_R;
     vector<ProdutoRanqueado> recomendados;
@@ -82,7 +82,6 @@ vector<ProdutoRanqueado> RecomendarProdutos(const MatrizCSR &compras,const Matri
             continue;
         }
 
-        
         int inicio = compras.row_ptr[vizinho];
         int fim = compras.row_ptr[vizinho + 1];
 
@@ -95,7 +94,15 @@ vector<ProdutoRanqueado> RecomendarProdutos(const MatrizCSR &compras,const Matri
         }
     }
 
-    sort(vetor_R.begin(), vetor_R.end(), compararRanking);
+    for (int i = 1; i < compras.nColunas; i++) {
+        ProdutoRanqueado atual = vetor_R[i];
+        int j = i - 1;
+        while (j >= 0 && vetor_R[j].valor_R > atual.valor_R) {
+            vetor_R[j + 1] = vetor_R[j];
+            j--;
+        }
+        vetor_R[j+1] = atual;
+    } 
 
    for (int i = 0; i < compras.nColunas; i++) {
     if (vetor_R[i].valor_R < 1.0) {

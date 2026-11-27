@@ -20,6 +20,18 @@ void LiberarCSR (MatrizCSR &matriz) {
 
 }
 
+void ordenarProdutos (int *produtos, int quantidade) {
+    for (int i = 1; i < quantidade; i++) {
+        int atual = produtos[i];
+        int j = i - 1;
+        while (j >= 0 && produtos [j] > atual) {
+            produtos[j + 1] = produtos[j];
+            j--;
+        }
+        produtos[j+1] = atual;
+    } 
+}
+
 void montarComprasCSR (const ListaCompras &lista, MatrizCSR &matriz) {
     LiberarCSR(matriz);
 
@@ -54,7 +66,8 @@ void montarComprasCSR (const ListaCompras &lista, MatrizCSR &matriz) {
        for (int compra = 0; compra < quantidadeCompras; compra++){
         produtosTemporarios[compra] = lista.prod_clientes[cliente][compra];
        }
-       sort(produtosTemporarios, produtosTemporarios + quantidadeCompras);
+
+       ordenarProdutos(produtosTemporarios,quantidadeCompras);
 
        int quantidadeProdutosUnicos = 1;
        for (int compra = 1; compra < quantidadeCompras; compra++) {
@@ -94,7 +107,7 @@ void montarComprasCSR (const ListaCompras &lista, MatrizCSR &matriz) {
          for (int compra = 0; compra < quantidadeCompras; compra++) {
             produtosTemporarios[compra] = lista.prod_clientes[cliente][compra];
         }
-        sort(produtosTemporarios, produtosTemporarios + quantidadeCompras);
+        ordenarProdutos(produtosTemporarios, quantidadeCompras);
         
         int posicao = matriz.row_ptr[cliente];
 
@@ -180,5 +193,13 @@ void montarIntersecaoCSR (const MatrizCSR &matriz, MatrizCSR &intersecao){
             }
         }
     }
+}
 
+double consultarValorCSR(const MatrizCSR &matriz, int linha, int coluna){
+    for (int percorreLinha = matriz.row_ptr[linha]; percorreLinha < matriz.row_ptr[linha + 1]; percorreLinha++) {
+        if (matriz.col_index[percorreLinha] == coluna) {
+            return matriz.values[percorreLinha];
+        } 
+    }
+    return 0.0;
 }

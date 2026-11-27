@@ -22,10 +22,29 @@ int main(int argc, char *argv[]) {
     if (comprasCSR.row_ptr == NULL){
         return 1;
     }
+    printf("\n=== COMPRAS CSR ===\n");
 
+    printf("row_ptr: ");
+    for (int i = 0; i <= comprasCSR.nLinhas; i++) {
+        printf("%d ", comprasCSR.row_ptr[i]);
+    }
+
+    printf("\ncol_index: ");
+    for (int i = 0; i < comprasCSR.qntElementosnaoNulos; i++) {
+        printf("%d ", comprasCSR.col_index[i]);
+    }
+
+    printf("\nvalues: ");
+    for (int i = 0; i < comprasCSR.qntElementosnaoNulos; i++) {
+        printf("%.0f ", comprasCSR.values[i]);
+    }
+    printf("\n");
 
     montarIntersecaoCSR (comprasCSR, intersecaoCSR);
-
+    //consultarValorCSR(intersecaoCSR, 0, 0);
+    //consultarValorCSR(intersecaoCSR, 0, 1);
+    //consultarValorCSR(intersecaoCSR, 0, 3);
+    
     if (intersecaoCSR.row_ptr == NULL){
         LiberarCSR(comprasCSR);
         return 1;

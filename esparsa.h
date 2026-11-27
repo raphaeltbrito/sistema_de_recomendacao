@@ -10,6 +10,7 @@ typedef struct {
     int nColunas;
     int qntElementosnaoNulos;
 }MatrizCSR;
+void ordenarProdutos (int *produtos, int quantidade);
 
 void LiberarCSR (MatrizCSR &matriz);
 
@@ -20,5 +21,7 @@ double produtoLinhasCSR(const MatrizCSR &matriz, int LinhaA, int LinhaB);
 void montarIntersecaoCSR (const MatrizCSR &matriz, MatrizCSR &intersecao);
 
 double consultarValorCSR(const MatrizCSR &matriz, int linha, int coluna);
+
+
 
 #endif
