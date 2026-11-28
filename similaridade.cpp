@@ -230,33 +230,66 @@ void matriz_multiplica_transposta(Matrizes &matriz){
 void escolher_algoritmo (ListaCompras &lista, Matrizes &matriz, MatrizCSR &comprasCSR, MatrizCSR &intersecaoCSR){
     int opcao_algoritmo;
     printf("digite a opcao escolhida do algoritmo: (1 para A3 / 2 para A4 / 3 para A5): ");
-    scanf("%d", &opcao_algoritmo);
+    if (scanf("%d", &opcao_algoritmo) != 1) {
+        return;
+    }
 
     if (opcao_algoritmo == 1){
         montarMatrizcompras(lista, matriz);
+        if (matriz.compras == NULL) return;
         montarMatriztransposta(matriz);
+        if (matriz.transposta == NULL) return;
         montarMatrizintersecao(matriz);
+        if (matriz.intersecao == NULL) return;
         montarMatrizsimilaridade(matriz);
     } else if (opcao_algoritmo == 2){
         montarMatrizcompras(lista, matriz);
+        if (matriz.compras == NULL) return;
         matriz_multiplica_transposta(matriz);
+        if (matriz.intersecao == NULL) return;
         montarMatrizsimilaridade(matriz);
     } else if (opcao_algoritmo == 3){
         montarComprasCSR(lista, comprasCSR);
+        if (comprasCSR.row_ptr == NULL) return;
         montarIntersecaoCSR(comprasCSR, intersecaoCSR);
+        if (intersecaoCSR.row_ptr == NULL) return;
     } else {
         printf("escolha de numero invalida\n");
+        return;
+    }
+
+    if ((opcao_algoritmo == 1 || opcao_algoritmo == 2) && matriz.similaridade == NULL) {
         return;
     }
 
     for (int i = 0; i < 3; i++) {
         char codigo_cliente_input[20];
         printf("\nDigite o codigo do cliente %d de 3: ", i + 1);
-        scanf("%19s", codigo_cliente_input);
+        if (scanf("%19s", codigo_cliente_input) != 1) {
+            return;
+        }
         string cliente_alvo = codigo_cliente_input;
 
         if (lista.map_clientes.find(cliente_alvo) != lista.map_clientes.end()) {
             int indice_cliente = lista.map_clientes[cliente_alvo];
+
+            ResultadoBusca resultado;
+            if (opcao_algoritmo == 3) {
+                resultado = buscarMaisSimilar(intersecaoCSR, indice_cliente);
+            } else {
+                resultado = buscarMaisSimilar(matriz, indice_cliente);
+            }
+            printf("\nCliente: %s\n", cliente_alvo.c_str());
+            if (resultado.indiceCliente != -1) {
+                printf("O cliente mais similar (indice): %d | Distancia: %.3f\n", resultado.indiceCliente, resultado.valor);
+            } else {
+                printf("Nenhum cliente com produtos em comum\n");
+            }
+            printf("====PRODUTOS COMPRADOS====\n");
+            for (int p = 0; p < lista.prod_clientes[indice_cliente].size(); p++) {
+                int produto = lista.prod_clientes[indice_cliente][p];
+                printf("  Produto Comprado: %s\n", lista.nome_produtos[produto].c_str());
+            }
 
             printf("====PRODUTOS RECOMENDADOS====\n");
             
@@ -399,7 +432,7 @@ double calcularDistanciaCSR(const MatrizCSR &intersecao, int i, int j) {
 ResultadoBusca buscarMaisSimilar(const MatrizCSR &intersecao, int indice_cliente) {
     ResultadoBusca resultado;
     resultado.indiceCliente = -1;
-    resultado.valor = 2.0;
+    resultado.valor = 1.0;
 
     if (indice_cliente < 0 || indice_cliente >= intersecao.nLinhas) {
         return resultado;

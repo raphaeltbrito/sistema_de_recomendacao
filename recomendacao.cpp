@@ -44,6 +44,7 @@ vector <ProdutoRanqueado> RecomendarProdutos(const ListaCompras &lista, const Ma
         }
     }
 
+    sort(vetor_R.begin(), vetor_R.end(), compararRanking);
 
     for (int i = 0; i < vetor_R.size() && recomendados.size() < numeroRecomendacoes; i++){
         int produto = vetor_R[i].indice_produto_ranking;
