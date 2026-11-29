@@ -36,7 +36,7 @@ for consulta in range (3):
         indice_similar,distancia = meu_solver.similaridade(cod_clientes,cod_produtos,compras,indice_cliente,opcao)
 
         if indice_similar != -1 :
-            print(f"\nCliente mais similar: {cod_clientes[indice_similar]}")
+            print(f"\n Cliente mais similar: {cod_clientes[indice_similar]}")
             print(f"Distancia: {distancia}")
         else:
             print("Nenhum cliente com produtos em comum")
