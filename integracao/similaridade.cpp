@@ -385,7 +385,7 @@ void calcular_tempo(Matrizes &matriz){
     double tempo_novo = double(fim_novo - inicio_novo) / CLOCKS_PER_SEC;
     printf("\nTempo no algoritmo novo (em segundos): %f", tempo_novo);
 
-    printf("\nDiferenca de tempo entre algoritmo antigo e algoritmo novo (em segundos): %f" , tempo_antigo - tempo_novo);
+    printf("\nDiferenca de tempo entre algoritmo antigo e algoritmo novo (em segundos): %f\n" , tempo_antigo - tempo_novo);
 }
 
 ResultadoBusca buscarMaisSimilar(const Matrizes &matriz, int clienteAlvo) {

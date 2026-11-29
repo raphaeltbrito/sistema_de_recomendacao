@@ -96,10 +96,27 @@ vector<int> recomendacao(
         LiberarCSR(intersecaoCSR);
 
         return resultado;
+}
+void comparar_tempos (const vector<string>& cod_clientes, 
+    const vector<int>& cod_produtos, 
+    const vector<vector<int>>& compras) {
+        ListaCompras lista;
+        Matrizes matriz = {};
+        lista.cod_clientes = cod_clientes;
+        lista.cod_produtos = cod_produtos;
+        lista.prod_clientes = compras;
+        montarMatrizcompras(lista,matriz);
+        calcular_tempo(matriz);
+        liberarMatrizes(matriz);
     }
-
 PYBIND11_MODULE(meu_solver, m){
     m.doc() = "Integracao Python-C++ do Sistema de Recomendacao";
+
+    m.def ("comparar_tempos", &comparar_tempos,
+        "Compara os tempos dos algoritmos",
+        py::arg("cod_clientes"),
+        py::arg("cod_produtos"),
+        py::arg("compras"));
 
     m.def("similaridade", &similaridade,
           "Retorna (indice do cliente mais similar, distancia)",
