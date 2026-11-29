@@ -1,7 +1,21 @@
 import meu_solver
 
-resultado1 = meu_solver.soma(2, 3)
-print(resultado1)
+cod_clientes = ["A", "B", "C"]
+cod_produtos = [100, 200, 300, 400]
+compras = [[0, 1], [1, 2], [3]]
 
-resultado2= meu_solver.multiplica(5, 4)
-print(resultado2)
+for opcao in (1, 2, 3):
+    print("opcao", opcao)
+    print("  similaridade:", meu_solver.similaridade(
+        cod_clientes=cod_clientes,
+        cod_produtos=cod_produtos,
+        compras=compras,
+        cliente_alvo=0,
+        opcao=opcao))
+    print("  recomendacao:", meu_solver.recomendacao(
+        cod_clientes=cod_clientes,
+        cod_produtos=cod_produtos,
+        compras=compras,
+        cliente_alvo=0,
+        k=2,
+        opcao=opcao))
