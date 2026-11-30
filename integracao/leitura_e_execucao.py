@@ -3,17 +3,12 @@ import meu_solver
 
 
 
-dados = ler_arquivo_csv("../dados_venda_cluster_6.csv")
+dados = ler_arquivo_csv("../dados_venda_cluster_10.csv")
 
 cod_clientes,map_clientes,cod_produtos,map_produtos,nome_produtos,compras = dados
 
 print(f"Clientes: {len(cod_clientes)}")
 print(f"Produtos: {len(cod_produtos)}")
-
-print(cod_clientes[0])
-print(cod_clientes[1])
-print(cod_clientes[2])
-
 
 meu_solver.comparar_tempos(cod_clientes,cod_produtos,compras)
 print()
@@ -26,7 +21,7 @@ while 1 > opcao or opcao > 3:
         opcao = 0
 
     if opcao < 1 or opcao > 3:
-        print("Opcao Invalida tente novamente!\n")
+        print("Opcao Invalida tente novamente!\n") 
 
 for consulta in range (3):
     cliente_alvo = input("\nDigite o codigo do cliente: ")
@@ -45,7 +40,8 @@ for consulta in range (3):
         for indice_produto in compras[indice_cliente]:
             print(nome_produtos[indice_produto])
 
-        recomendados = meu_solver.recomendacao(cod_clientes,cod_produtos,compras,indice_cliente,2,opcao)
+        recomendados = meu_solver.recomendacao(cod_clientes,cod_produtos,compras,indice_cliente,3,opcao)
+
         print(f"\n====== PRODUTOS RECOMENDADOS PARA {cliente_alvo} ======")
         if recomendados:
             for indice_produto in recomendados:

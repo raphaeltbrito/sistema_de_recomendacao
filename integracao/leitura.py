@@ -35,5 +35,9 @@ def ler_arquivo_csv(caminho):
             indice_cliente = map_clientes[cliente]
             indice_produto = map_produtos[produto]
             compras[indice_cliente].append(indice_produto)
+            
 
     return cod_clientes, map_clientes, cod_produtos, map_produtos, nome_produtos, compras
+
+
+print(ler_arquivo_csv("../dados/teste_recomendacao.csv"))

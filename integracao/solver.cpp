@@ -58,6 +58,7 @@ vector<int> recomendacao(
     int cliente_alvo, 
     int numeroRecomendacoes, 
     int opcao){
+
         ListaCompras lista;
         Matrizes matriz = {};
         MatrizCSR comprasCSR = {};
@@ -97,6 +98,7 @@ vector<int> recomendacao(
 
         return resultado;
 }
+
 void comparar_tempos (const vector<string>& cod_clientes, 
     const vector<int>& cod_produtos, 
     const vector<vector<int>>& compras) {
@@ -109,6 +111,7 @@ void comparar_tempos (const vector<string>& cod_clientes,
         calcular_tempo(matriz);
         liberarMatrizes(matriz);
     }
+    
 PYBIND11_MODULE(meu_solver, m){
     m.doc() = "Integracao Python-C++ do Sistema de Recomendacao";
 
