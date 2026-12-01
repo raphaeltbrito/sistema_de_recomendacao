@@ -273,24 +273,6 @@ void escolher_algoritmo (ListaCompras &lista, Matrizes &matriz, MatrizCSR &compr
         if (lista.map_clientes.find(cliente_alvo) != lista.map_clientes.end()) {
             int indice_cliente = lista.map_clientes[cliente_alvo];
 
-            ResultadoBusca resultado;
-            if (opcao_algoritmo == 3) {
-                resultado = buscarMaisSimilar(intersecaoCSR, indice_cliente);
-            } else {
-                resultado = buscarMaisSimilar(matriz, indice_cliente);
-            }
-            printf("\nCliente: %s\n", cliente_alvo.c_str());
-            if (resultado.indiceCliente != -1) {
-                printf("O cliente mais similar (indice): %d | Distancia: %.3f\n", resultado.indiceCliente, resultado.valor);
-            } else {
-                printf("Nenhum cliente com produtos em comum\n");
-            }
-            printf("====PRODUTOS COMPRADOS====\n");
-            for (int p = 0; p < lista.prod_clientes[indice_cliente].size(); p++) {
-                int produto = lista.prod_clientes[indice_cliente][p];
-                printf("  Produto Comprado: %s\n", lista.nome_produtos[produto].c_str());
-            }
-
             printf("====PRODUTOS RECOMENDADOS====\n");
             
             if (opcao_algoritmo == 1 || opcao_algoritmo == 2) {
